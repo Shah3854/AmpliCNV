@@ -29,7 +29,7 @@ provisional, same-run correction.
 
 ## Platform
 
-Compiled binaries for **Linux x86_64**.
+Runs on **Linux x86_64**.
 
 - `amplicnv-baseline` and `amplicnv-call` are **standalone** — no Python or other dependencies to
   install; `chmod +x` after download if needed.
