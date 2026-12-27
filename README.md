@@ -29,7 +29,6 @@ provisional, same-run correction.
 - Normals must be **CNV-negative** and processed with the **same panel and the same 5′ read trimming** as the samples.
 - Call samples against a baseline built from the **same panel**. The baseline's built-in leave-one-out check lists
   any normal that itself looks like it carries a CNV — drop those before using the baseline.
-- **CNV calls are screening-level: confirm every reported event by an orthogonal method (e.g. MLPA).**
 
 ## Platform
 
