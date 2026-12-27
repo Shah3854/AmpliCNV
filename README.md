@@ -80,6 +80,29 @@ The parent analysis suite's web GUI renders the caller's JSON. Examples (a sampl
 **Amplicon level**
 ![Amplicon level](docs/cnv_amplicon_level.png)
 
+## Docker
+
+A `Dockerfile` packages the binaries + assets (base: `debian:trixie-slim`), so you need neither Python
+nor a matching glibc on the host.
+
+```bash
+# build the image
+docker build -t amplicnv .
+
+# build a baseline (mount your counts dir at /data, write output to /out)
+docker run --rm -u $(id -u):$(id -g) -v /path/to/counts:/data:ro -v $PWD:/out amplicnv \
+    sh -c 'amplicnv-baseline baseline --counts normals/*.tsv --bed amplicons.bed -o /out/baseline.json'
+
+# call CNVs against that baseline
+docker run --rm -u $(id -u):$(id -g) -v /path/to/counts:/data:ro -v $PWD:/out amplicnv \
+    sh -c 'amplicnv-call call --counts samples/*.tsv --bed amplicons.bed --baseline /out/baseline.json -o /out/results'
+```
+
+Notes:
+- The `sh -c '...'` wrapper lets the shell **inside the container** expand `*.tsv`; `-u $(id -u):$(id -g)`
+  keeps output files owned by you; `/data` is the working directory in the image.
+- Run a single file without the wrapper, e.g. `docker run --rm -v $PWD:/data amplicnv amplicnv-call call --counts samples/S1.amplicon_counts.tsv --bed amplicons.bed --baseline baseline.json -o results`.
+
 ## Note on clinical use
 
 Research / laboratory software. **Not** a medical device; output is screening-level and every reported CNV
