@@ -3,9 +3,6 @@
 Copy-number variant (CNV) calling for **BRCA1/BRCA2 amplicon sequencing** panels,
 at amplicon and exon (target) level, against a baseline of normal samples.
 
-**Free to use under the [MIT License](LICENSE)** — anyone may use, copy, modify and redistribute it.
-Distributed as compiled binaries (no source).
-
 ## How it works
 
 Each amplicon's read-pair count is turned into a fraction of the sample's total over usable amplicons,
