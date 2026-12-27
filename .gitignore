@@ -1,0 +1,11 @@
+# patient data: never commit
+*.fastq*
+*.fq*
+*.bam
+*.bai
+*.vcf*
+PRIVATE_*
+# user baselines / results
+*baseline.json
+results/
+__pycache__/
