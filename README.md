@@ -49,6 +49,7 @@ Compiled standalone binaries for **Linux x86_64**. No Python or other dependenci
 ```
 
 Input `--counts` files are tab-separated with at least `amplicon` and `pairs` columns (see `example/`).
+**How to generate these count files:** see [docs/INPUT_FORMAT.md](docs/INPUT_FORMAT.md).
 The RefSeq exon BED in `assets/` (used for exon numbering) is found automatically when it sits beside the
 binary; otherwise set `BRCA_ASSETS=/path/to/assets`.
 
