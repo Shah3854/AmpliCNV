@@ -32,12 +32,22 @@ provisional, same-run correction.
 
 ## Platform
 
-Compiled standalone binaries for **Linux x86_64**. No Python or other dependencies to install.
-`chmod +x amplicnv-baseline amplicnv-call` after download if needed.
+Compiled binaries for **Linux x86_64**.
+
+- `amplicnv-baseline` and `amplicnv-call` are **standalone** — no Python or other dependencies to
+  install; `chmod +x` after download if needed.
+- `amplicnv-trim` (BAM → counts) needs **pysam + samtools** at runtime. The easiest way to run it is
+  the Docker image (below), which bundles them; to run it directly, install `samtools` and
+  `pip install pysam==0.22.1` on a Python 3.11 host.
 
 ## Usage
 
 ```bash
+# 0. (optional) Generate exact amplicon counts from a BAM — fragment-aware, primer-clipping.
+#    Produces <sample>.amplicon_counts.tsv (and a trimmed BAM + stats JSON).
+./amplicnv-trim -i sample.bam -b amplicons.bed -o sample
+#    -> sample.amplicon_counts.tsv   (see docs/INPUT_FORMAT.md for other ways to make counts)
+
 # 1. Build a baseline from normal samples' amplicon read-pair counts (>= 10, ideally 20 from several batches)
 ./amplicnv-baseline baseline --counts normals/*.amplicon_counts.tsv --bed amplicons.bed \
     --name "My BRCA baseline" --trim-front 10 -o baseline.json
@@ -82,12 +92,17 @@ The parent analysis suite's web GUI renders the caller's JSON. Examples (a sampl
 
 ## Docker
 
-A `Dockerfile` packages the binaries + assets (base: `debian:trixie-slim`), so you need neither Python
-nor a matching glibc on the host.
+A `Dockerfile` packages the three binaries + assets (base: `python:3.11-slim`, with `samtools` and
+`pysam` for `amplicnv-trim`), so you need neither Python nor a matching glibc on the host.
 
 ```bash
 # build the image
 docker build -t amplicnv .
+
+# (optional) BAM -> exact amplicon counts (mount the dir holding the BAM + BED)
+docker run --rm -u $(id -u):$(id -g) -v /path/to/bam_dir:/data amplicnv \
+    amplicnv-trim -i sample.bam -b amplicons.bed -o sample
+#   -> /path/to/bam_dir/sample.amplicon_counts.tsv
 
 # build a baseline (mount your counts dir at /data, write output to /out)
 docker run --rm -u $(id -u):$(id -g) -v /path/to/counts:/data:ro -v $PWD:/out amplicnv \

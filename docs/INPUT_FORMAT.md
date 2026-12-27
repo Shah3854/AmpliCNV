@@ -25,7 +25,7 @@ BRCA1_E2-1    BRCA1  BRCA1_E2   17     41275991  41276108   868   438  430
 
 ## Where it comes from
 
-In the full BRCA pipeline the file is produced from the aligned reads:
+The file is produced from the aligned reads:
 
 ```
 FASTQ (R1/R2)
@@ -35,13 +35,33 @@ FASTQ (R1/R2)
   → <sample>.amplicon_counts.tsv
 ```
 
-That fragment-aware, primer-clipping assignment (part of the parent suite, not this repo) is the
-recommended way to generate counts, because tiled amplicons overlap and a plain region overlap
-would count a read for several amplicons.
+That fragment-aware, primer-clipping assignment is the recommended way to generate counts, because
+tiled amplicons overlap and a plain region overlap would count a read for several amplicons.
 
-## Minimal generic recipe (approximate)
+## Recommended: `amplicnv-trim` (exact, fragment-aware)
 
-If you do not have the suite's amplicon-trim step, you can get **approximate** counts from a
+This repo ships the exact counting step as `amplicnv-trim`. Give it a coordinate-sorted, indexed BAM
+and the amplicon BED; it assigns each proper pair to the best-fitting amplicon insert, soft-clips
+primer bases, and writes the counts (plus a trimmed BAM and a stats JSON):
+
+```bash
+# directly (needs samtools + pysam 0.22.1 on a Python 3.11 host)
+amplicnv-trim -i sample.bam -b amplicons.bed -o sample
+#   -> sample.amplicon_counts.tsv, sample.trimmed.bam, sample.amplicon_stats.json
+
+# or via the Docker image (bundles samtools + pysam), mounting the dir with the BAM + BED
+docker run --rm -u $(id -u):$(id -g) -v /path/to/bam_dir:/data amplicnv \
+    amplicnv-trim -i sample.bam -b amplicons.bed -o sample
+```
+
+The `amplicon` names written out match the BED's 4th column, so the same BED feeds both
+`amplicnv-trim` and `amplicnv-baseline`/`amplicnv-call`. Options: `--max-primer` (bp a fragment end
+may lie outside the insert, default 40), `--slack` (bp it may lie inside, default 5), `--no-clip`
+(assign and count only, don't rewrite the BAM).
+
+## Alternative: minimal generic recipe (approximate)
+
+If you prefer not to use `amplicnv-trim`, you can get **approximate** counts from a
 coordinate-sorted BAM and the amplicon BED with `samtools` + `bedtools`. This counts, per amplicon,
 the read-1 of each proper pair overlapping it — good enough to try AmpliCNV, but less precise than
 fragment-aware assignment for closely tiled amplicons.
