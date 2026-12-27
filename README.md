@@ -117,9 +117,3 @@ Notes:
 - The `sh -c '...'` wrapper lets the shell **inside the container** expand `*.tsv`; `-u $(id -u):$(id -g)`
   keeps output files owned by you; `/data` is the working directory in the image.
 - Run a single file without the wrapper, e.g. `docker run --rm -v $PWD:/data amplicnv amplicnv-call call --counts samples/S1.amplicon_counts.tsv --bed amplicons.bed --baseline baseline.json -o results`.
-
-## Note on clinical use
-
-Research / laboratory software. **Not** a medical device; output is screening-level and every reported CNV
-must be confirmed by an orthogonal method before any clinical reporting. Validate on your own panel and
-sample set before use.
