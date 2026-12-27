@@ -1,0 +1,2 @@
+type	gene	region	exons	mean_ratio	copy_number	zygosity	amplicons	size_kb	coordinates	confidence
+DEL	BRCA1	BRCA1 E2 – E3	Exons 2–3	0.491	1	heterozygous_deletion	3/4	8.63	17:41267625-41276253	high
