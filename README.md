@@ -81,8 +81,11 @@ With a valid baseline, `TestDEL_Batch2` is called as a BRCA1 exon 2–3 heterozy
 
 The parent analysis suite's web GUI renders the caller's JSON. Examples (a sample with a BRCA1 exon 2–3 deletion):
 
-**Called events** (one row per event, tab-separated — see [docs/cnv_called_events.tsv](docs/cnv_called_events.tsv))
-![Called events](docs/cnv_called_events.png)
+**Called events** — one row per event (raw TSV: [docs/cnv_called_events.tsv](docs/cnv_called_events.tsv)):
+
+| type | gene | region | exons | mean_ratio | copy_number | zygosity | amplicons | size_kb | coordinates | confidence |
+|---|---|---|---|---|---|---|---|---|---|---|
+| DEL | BRCA1 | BRCA1 E2 – E3 | Exons 2–3 | 0.491 | 1 | heterozygous_deletion | 3/4 | 8.63 | 17:41267625-41276253 | high |
 
 **Target (exon) level** — the deleted exons sit on the 0.5 line, in red
 ![Target level](docs/cnv_target_level.png)
