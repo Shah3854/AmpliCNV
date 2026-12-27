@@ -1,10 +1,10 @@
 # AmpliCNV
 
-Copy-number variant (CNV) calling for **BRCA1/BRCA2 amplicon sequencing** panels (e.g. Devyser BRCA),
+Copy-number variant (CNV) calling for **BRCA1/BRCA2 amplicon sequencing** panels,
 at amplicon and exon (target) level, against a baseline of normal samples.
 
-**Proprietary — all rights reserved. See [LICENSE](LICENSE).** Not open source; do not use, copy or
-redistribute without written permission. Distributed as compiled binaries (no source).
+**Free to use under the [MIT License](LICENSE)** — anyone may use, copy, modify and redistribute it.
+Distributed as compiled binaries (no source).
 
 ## How it works
 
